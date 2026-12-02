@@ -7,7 +7,7 @@ description: "This skill should be used when: (1) the user mentions Aiven, asks 
 
 This skill ensures the user is authenticated with Aiven before any operation can proceed. It runs as a multi-turn conversation — each step ends by waiting for a user reply before continuing.
 
-All Aiven tools live on the **plugin:aiven:aiven** MCP server.
+All Aiven tools live on the plugin's **aiven** MCP server. Its name depends on the IDE: `plugin:aiven:aiven` in Claude Code, `aiven_aiven` in Antigravity.
 
 ## Entry points
 
@@ -21,7 +21,7 @@ This skill triggers in two situations — the flow differs slightly:
 
 ## Step 1: Check authentication
 
-Try to call `aiven_project_list` on server `plugin:aiven:aiven` with no parameters. This is the fastest way to check if the user is already connected.
+Try to call `aiven_project_list` on the Aiven MCP server with no parameters. This is the fastest way to check if the user is already connected.
 
 **Success** → If the user had a pending task (e.g., "create a pg service"), resume that task now by calling the appropriate Aiven tools. If there was no pending task, say:
 
@@ -55,6 +55,7 @@ Wait for the user's reply — the next step depends on their answer.
 Then give auth instructions for their IDE:
 - **Cursor**: Go to Settings → Tools & MCP, find the "aiven" Plugin MCP Server, and click authenticate.
 - **Claude Code**: Run `/plugin`, go to Installed, select "aiven MCP", and press Enter to auth.
+- **Antigravity**: Complete the browser sign-in that Antigravity opens for the aiven plugin. If it didn't open, find the aiven plugin under Customizations and sign in from there.
 
 Then:
 
