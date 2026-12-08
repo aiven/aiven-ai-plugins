@@ -1,7 +1,12 @@
 # Aiven AI Plugins
 
-A plugin for Claude, Cursor, ChatGPT, Codex and Antigravity to easily manage services at Aiven -  
-Deploy managed PostgreSQL, Kafka, OpenSearch, ClickHouse, and other databases, streaming, and apps. Free tier available, up and running in minutes.
+The Aiven plugin for AI coding agents: Claude Code, Cursor, ChatGPT, Codex and Antigravity. Deploy managed PostgreSQL, Kafka, OpenSearch, ClickHouse and other databases, streaming and apps from your agent. Free tier available, up and running in minutes.
+
+## What's included
+
+- **The Aiven MCP server** (`https://mcp.aiven.live/mcp`), which lets the agent create and manage services, query PostgreSQL, work with Kafka topics and deploy apps. See the [Aiven MCP docs](https://aiven.io/docs/tools/mcp-server.md).
+- **Agent skills** in [`skills/`](skills/), which teach the agent how to use Aiven well:
+  - `aiven-getting-started`: gets the agent to a working Aiven service, with or without an Aiven account.
 
 ## Install
 
@@ -38,6 +43,22 @@ agy plugin install https://github.com/aiven/aiven-ai-plugins
 ```
 
 Sign in to Aiven in the browser when prompted, then ask the agent to help you get started with Aiven.
+
+### Other agents
+
+Install the skills on their own with the [skills CLI](https://skills.sh), which supports most agents that read Agent Skills:
+
+```bash
+npx skills add aiven/aiven-ai-plugins
+```
+
+To add only the MCP server, follow the setup steps for your client in the [Aiven MCP docs](https://aiven.io/docs/tools/mcp-server.md).
+
+## Update
+
+- **Claude Code:** `/plugin marketplace update aiven-ai-plugins`, then update the plugin from `/plugin`.
+- **Skills installed with the skills CLI:** `npx skills update`.
+- **Other clients:** reinstall with the same command you used to install.
 
 ## Local development
 
