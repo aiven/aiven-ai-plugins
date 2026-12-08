@@ -10,7 +10,7 @@ The Aiven plugin for AI coding agents. It bundles the Aiven MCP server (`https:/
 | --- | --- | --- |
 | Claude Code | `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` | `.mcp.json` |
 | Cursor | `.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json` | `.mcp.json` |
-| Codex | `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json` | `.mcp.json` |
+| ChatGPT and Codex | `plugin.json` (settings under `extensions.com.openai`), `.agents/plugins/marketplace.json` | `mcp.json` |
 | Antigravity | `.antigravity-plugin/plugin.json` | `mcp_config.json` |
 | Any [Agent Plugins](https://agent-plugins.org/specification) host | `plugin.json` | `mcp.json` |
 
@@ -18,8 +18,9 @@ Skills live in `skills/<skill-name>/SKILL.md` and follow the [Agent Skills speci
 
 Rules for the manifests:
 
-- The root `plugin.json` schema is closed. Only `$schema`, `name`, `version`, `description`, `author`, `homepage`, `repository`, `license`, `keywords` and `extensions` are allowed. Host-specific settings go in that host's own manifest.
-- `mcp.json` uses the `streamable-http` transport name. `.mcp.json` uses `http`, which is the spelling Claude Code, Cursor and Codex expect. Both point at the same URL.
+- The root `plugin.json` schema is closed. Only `$schema`, `name`, `version`, `description`, `author`, `homepage`, `repository`, `license`, `keywords` and `extensions` are allowed. Host-specific settings go in that host's own manifest, or under a reverse-domain key in `extensions`.
+- ChatGPT and Codex read their listing details (display name, descriptions, starter prompts, logo) from `extensions.com.openai.interface` in the root `plugin.json`. Don't add a `.codex-plugin/plugin.json`: OpenAI ignores it when the root manifest has that section, and the checks fail if it exists.
+- `mcp.json` uses the `streamable-http` transport name. `.mcp.json` uses `http`, which is the spelling Claude Code and Cursor expect. Both point at the same URL.
 - Every manifest uses the plugin name `aiven` and the same version as `package.json`.
 
 ## Writing skills

@@ -24,12 +24,26 @@ const VERSIONED_FILES = [
   "plugin.json",
   ".claude-plugin/plugin.json",
   ".cursor-plugin/plugin.json",
-  ".codex-plugin/plugin.json",
   ".antigravity-plugin/plugin.json",
 ];
 
 // Plugin manifests that must use the same plugin name.
 const PLUGIN_MANIFESTS = VERSIONED_FILES.filter((file) => file !== "package.json");
+
+// Fields ChatGPT and Codex need to list the plugin.
+const OPENAI_INTERFACE_FIELDS = [
+  "displayName",
+  "shortDescription",
+  "longDescription",
+  "developerName",
+  "category",
+  "capabilities",
+  "websiteURL",
+  "privacyPolicyURL",
+  "termsOfServiceURL",
+  "defaultPrompt",
+  "logo",
+];
 
 // Files that declare the Aiven MCP server, and where its URL is.
 const MCP_FILES = [".mcp.json", "mcp.json", "mcp_config.json"];
@@ -89,8 +103,6 @@ function checkManifests() {
     if (!json) continue;
     if (json.name !== PLUGIN_NAME) fail(file, `name is "${json.name}", expected "${PLUGIN_NAME}"`);
     for (const field of ["logo", "skills", "mcpServers"]) checkPathExists(file, field, json[field]);
-    checkPathExists(file, "interface.logo", json.interface?.logo);
-    checkPathExists(file, "interface.composerIcon", json.interface?.composerIcon);
   }
 
   for (const file of [".claude-plugin/marketplace.json", ".cursor-plugin/marketplace.json"]) {
@@ -99,6 +111,27 @@ function checkManifests() {
     const plugin = json.plugins?.find((entry) => entry.name === PLUGIN_NAME);
     if (!plugin) fail(file, `no plugin named "${PLUGIN_NAME}"`);
     else checkPathExists(file, "plugins[].source", plugin.source);
+  }
+
+  // ChatGPT and Codex read their settings from extensions.com.openai in the
+  // root plugin.json. A .codex-plugin/plugin.json would be ignored.
+  if (existsSync(path.join(root, ".codex-plugin", "plugin.json"))) {
+    fail(".codex-plugin/plugin.json", "remove it: ChatGPT and Codex settings live in plugin.json under extensions.com.openai");
+  }
+  const openai = readJson("plugin.json")?.extensions?.["com.openai"];
+  if (!openai?.interface) {
+    fail("plugin.json", "extensions.com.openai.interface is missing");
+  } else {
+    for (const field of OPENAI_INTERFACE_FIELDS) {
+      if (openai.interface[field] === undefined) fail("plugin.json", `extensions.com.openai.interface.${field} is missing`);
+    }
+    for (const field of ["logo", "composerIcon"]) {
+      const value = openai.interface[field];
+      if (typeof value === "string" && !value.startsWith("./")) {
+        fail("plugin.json", `extensions.com.openai.interface.${field} must start with "./"`);
+      }
+      checkPathExists("plugin.json", `extensions.com.openai.interface.${field}`, value);
+    }
   }
 
   const codexMarketplace = readJson(".agents/plugins/marketplace.json");
