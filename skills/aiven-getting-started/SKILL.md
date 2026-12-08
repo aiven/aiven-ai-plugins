@@ -1,105 +1,86 @@
 ---
 name: aiven-getting-started
-description: "This skill should be used when: (1) the user mentions Aiven, asks about databases, Kafka, streaming, or managed services, and the Aiven MCP tools are unavailable or unauthenticated; (2) the user asks to \"get started with Aiven\", \"set up Aiven\", \"I'm new to Aiven\", \"how to start using Aiven\", \"connect my Aiven account\", \"use Aiven\", \"try Aiven\", \"sign up for Aiven\", or \"create an Aiven account\"; (3) any Aiven tool call fails due to authentication or connection issues. Handles authentication and onboarding so the user can start using Aiven services."
+description: >-
+  Get an agent from zero to a working Aiven service, with or without an Aiven
+  account, without stopping to wait for a human. Use when the user asks for a
+  database or data service: PostgreSQL ("I need a Postgres for this app",
+  "give me a DATABASE_URL"), Apache Kafka, Valkey or a cache, OpenSearch,
+  ClickHouse or MySQL, wants one in a specific cloud or region or kept in the
+  EU, mentions Aiven ("use Aiven", "connect my Aiven account"), or when an
+  Aiven MCP tool call fails or the Aiven tools are missing. Decides between
+  using the Aiven MCP server or avn CLI, helping the user sign in or sign up,
+  and creating a claimable PostgreSQL project with no signup. Once a service
+  exists, the aiven-postgresql skill, if installed, handles Postgres schemas,
+  migrations and queries.
+metadata:
+  version: "2.0.0"
 ---
 
-# Aiven Authentication & Onboarding
+# Get started with Aiven
 
-This skill ensures the user is authenticated with Aiven before any operation can proceed. It runs as a multi-turn conversation — each step ends by waiting for a user reply before continuing.
+Get the user the Aiven service their task needs, then go back to the task. Pick one of three paths, keep going without waiting on the human unless only they can decide, and always tell them what you created.
 
-All Aiven tools live on the plugin's **aiven** MCP server. Its name depends on the IDE: `plugin:aiven:aiven` in Claude Code, `aiven_aiven` in Antigravity.
+## Before you start
 
-## Entry points
+- **Keep what already works.** If the project already has a working `DATABASE_URL`, auth provider or database the user wants to keep, use it. Don't replace it unless the user asks.
+- **Keep secrets out of git and out of the chat.** Write connection strings, passwords, tokens and certificates to `.env` or another file listed in `.gitignore`. Don't print them in your replies.
 
-This skill triggers in two situations — the flow differs slightly:
+## Choose a path
 
-**The user asked to get started** — this includes direct skill invocation (e.g. `/aiven:aiven-getting-started`) as well as natural language like "how do I set up Aiven", "I'm new to Aiven", "how to start using Aiven", "connect my account".
-→ Follow the full onboarding flow starting at Step 1. You MUST reach Step 2 (the Welcome message) if Step 1 fails — never stop at Step 1 with troubleshooting advice.
+Check these in order and take the first one that applies.
 
-**An Aiven MCP tool call failed** (authentication error, tools unavailable, or the user asked to perform an Aiven action but the tools aren't connected)
-→ The user has a task in progress. Acknowledge what they asked for, then run the onboarding flow to unblock it. After authentication succeeds, resume their original request — pick up where the tool call failed rather than asking "what would you like to do?"
+### 1. You can already reach the user's account: use it
 
-## Step 1: Check authentication
+Check what's available, in this order:
 
-Try to call `aiven_project_list` on the Aiven MCP server with no parameters. This is the fastest way to check if the user is already connected.
+- **The Aiven MCP server.** If its tools are available (for example `aiven_project_list`), call `aiven_project_list`. The server's name differs between hosts, so look for the tool names, not a server name.
+- **The `avn` CLI.** If `avn` is installed, run `avn user info`. If it succeeds, the CLI is logged in.
 
-**Success** → If the user had a pending task (e.g., "create a pg service"), resume that task now by calling the appropriate Aiven tools. If there was no pending task, say:
+If either works, the user has a connected account. Use it for their task, with their existing projects and services. Both can create every Aiven service type and list its plans, including free plans where they exist. Never create a claimable project for a user whose account works.
 
-> Your Aiven account is connected! You have access to [N] projects. Here's what I can help you with:
-> - **Build and deploy an application** on top of your data services (PostgreSQL, Kafka, and more)
-> - **Explore your existing services** and data
-> - **Create new data services** or manage existing ones
->
-> What would you like to do?
+### 2. The user has an account, but it isn't connected: help them sign in
 
-Then wait for the user's reply.
+Signs of an existing account:
 
-**Failure (any kind)** → Whether the call returns an auth error, the tools aren't available, the MCP server isn't connected, or the call fails for any other reason — move to Step 2 silently. Do NOT try to troubleshoot the MCP connection or give auth instructions yet. Just proceed to Step 2.
+- The Aiven MCP tools exist but fail with an authentication error, or `avn` is installed but not logged in.
+- The project already uses an Aiven service (for example a `*.aivencloud.com` host in its config).
+- The user says they have an Aiven account.
 
-## Step 2: Ask about existing account
+Follow [references/authenticate.md](references/authenticate.md) to connect it, through the MCP server or the `avn` CLI. While the user signs in, carry on with any work that doesn't need Aiven.
 
-The user might be brand new to Aiven or might already have an account. Ask first so the response is relevant:
+If their credentials fail, ask them to sign in again. Don't create a claimable project instead: it would sit outside their account and their organization's settings.
 
-> **Welcome to Aiven** — Easily deploy managed databases, streaming, and apps, such as: PostgreSQL, Kafka, OpenSearch, and more.
->
-> Do you already have an Aiven account?
+If you can't tell whether the user has an account and they are there to answer, ask once: "Do you already have an Aiven account? If not, I can create a temporary database now that you can claim later."
 
-Wait for the user's reply — the next step depends on their answer.
+### 3. No account, or nobody to sign in
 
-## Step 3: Guide based on answer
+What you can do without an account depends on what the task needs.
 
-**User has an account** → Connect it:
+**The task needs PostgreSQL: create a claimable project.** Take this path when the user has no Aiven account, doesn't want to sign up yet, or isn't there to finish a browser sign-in (for example an unattended or scheduled run). It needs nothing installed: no plugin, no MCP server and no account, only an HTTP client such as `curl`. Follow [references/claimable-project.md](references/claimable-project.md). In short:
 
-> Let's connect your account.
+1. Get the email of the person who will claim the project. Ask once. If nobody can answer, use `git config user.email`, and tell the human which address you used.
+2. Create the project with one PostgreSQL service.
+3. Write the connection details to `.env` straight away. The password is returned only once.
+4. Get a claim link and show it to the human right away, with the time the project will be deleted.
+5. Keep building, with the aiven-postgresql skill if it's installed. Before any production deploy, make claiming the next step.
 
-Then give auth instructions for their IDE:
-- **Cursor**: Go to Settings → Tools & MCP, find the "aiven" Plugin MCP Server, and click authenticate.
-- **Claude Code**: Run `/plugin`, go to Installed, select "aiven MCP", and press Enter to auth.
-- **Antigravity**: Complete the browser sign-in that Antigravity opens for the aiven plugin. If it didn't open, find the aiven plugin under Customizations and sign in from there.
+**The task needs another service (Kafka, Valkey, OpenSearch, ClickHouse, MySQL or an app): the user needs an account.** Claimable projects only create PostgreSQL.
 
-Then:
+- If the human is there, send them to https://console.aiven.io/signup (no credit card needed), then follow [references/authenticate.md](references/authenticate.md) to connect. Say which service you'll create once they're connected, and keep working on anything that doesn't need it.
+- If the task needs PostgreSQL as well, create the claimable PostgreSQL project now rather than waiting. When the human claims it into their new account, you can add the other services to the same project.
+- If nobody can sign up (an unattended run), do everything that doesn't need the service, then tell the human what's left and that it needs an Aiven account. Don't swap in a different product or a local substitute without asking.
 
-> Once you've authenticated, just send me a message and I'll verify the connection.
+## Tell the human what you did
 
-Wait for the user's reply.
+As soon as a service exists, tell the human:
 
-**User needs a new account** → Show the signup link first, then what's included:
+- what you created: the service type, and its project and service names
+- where the connection details are (for example `DATABASE_URL` in `.env`) and that they are not committed
+- for a claimable project: that it's temporary, the exact time it will be deleted unless claimed, the claim link and that it expires within minutes (ask the agent for a new one), and which email address must be used to claim it
+- for a claimable project: that it runs in the EU, and that after claiming they can choose their own cloud and region
 
-> No problem! You can create your free account here — no credit card needed:
->
-> → https://console.aiven.io/signup
->
-> Here's what you get for free:
->
-> - **PostgreSQL** or **MySQL** — 1 GB storage, 1 GB RAM, 20 connections
-> - **Apache Kafka** — 250 kb/s throughput, 3-day retention, 5 topics
-> - **OpenSearch** — 20 GB storage, 4 GB RAM, 20 shards
-> - **Valkey** — 1 GB RAM
->
-> You also get **$300 in free trial credits** to try any service at full scale for 30 days.
->
-> After you've created your account and verified your email, just send me a message and I'll help you connect the plugin.
+## When things go wrong
 
-Wait for the user's reply.
-
-**User declines** →
-
-> No worries! Whenever you're ready, just ask me to help you get started with Aiven.
-
-## Step 4: Verify connection
-
-When the user replies after authenticating, call `aiven_project_list` to verify the connection — just check directly rather than asking if they've finished.
-
-If it works and the user had a pending task, resume it now — call the appropriate Aiven tools to fulfill the original request. Otherwise, say:
-
-> You're connected to Aiven! Here are some things I can help you with:
-> - **Build and deploy an app** — with managed databases and streaming, up and running in minutes
-> - **Create free-tier services** — PostgreSQL, MySQL, Kafka, OpenSearch, Valkey, and more
->
-> What would you like to do?
-
-## Guidelines
-
-- Keep the conversation friendly and low-pressure. The free tier requires no credit card.
-- Always verify authentication by calling `aiven_project_list` — it's the source of truth.
-- Each step waits for a user reply before continuing. This keeps the conversation natural and avoids overwhelming the user with information they didn't ask for.
+- **An MCP or CLI call fails for a signed-in user:** report the error and retry once. Don't switch to a claimable project.
+- **Creating a claimable project fails:** see the error table in [references/claimable-project.md](references/claimable-project.md). Only when the feature is unavailable, send the human to https://console.aiven.io/signup and tell them what you'll do once they've signed up.
+- **For anything else about Aiven,** read the docs at https://aiven.io/docs/llms.txt. Every docs page is also available as Markdown by adding `.md` to its URL.
