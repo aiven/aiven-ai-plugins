@@ -1,0 +1,20 @@
+{
+  "name": "aiven",
+  "interface": {
+    "displayName": "Aiven"
+  },
+  "plugins": [
+    {
+      "name": "aiven",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/aiven/aiven-ai-plugins.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

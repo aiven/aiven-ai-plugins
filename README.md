@@ -1,6 +1,6 @@
 # Aiven AI Plugins
 
-A plugin for Claude, Cursor, and Antigravity to easily manage services at Aiven -  
+A plugin for Claude, Cursor, Codex and Antigravity to easily manage services at Aiven -  
 Deploy managed PostgreSQL, Kafka, OpenSearch, ClickHouse, and other databases, streaming, and apps. Free tier available, up and running in minutes.
 
 ## Install
@@ -17,6 +17,15 @@ Deploy managed PostgreSQL, Kafka, OpenSearch, ClickHouse, and other databases, s
 ### Cursor
 
 Until the plugin is official, see [Local development](#cursor-1) below.
+
+### Codex
+
+```bash
+codex plugin marketplace add aiven/aiven-ai-plugins
+codex plugin add aiven@aiven
+```
+
+Sign in to Aiven when Codex prompts you, then ask the agent to help you get started with Aiven.
 
 ### Antigravity
 
@@ -63,3 +72,8 @@ agy plugin list                          # aiven should be installed and enabled
 ```
 
 Antigravity reads `.antigravity-plugin/plugin.json` and `mcp_config.json`, and ignores the Claude and Cursor files. With `--strict`, expect warnings about those files (such as `.mcp.json`).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and [AGENTS.md](AGENTS.md) for how the repository is organized and the rules for writing skills. Run `npm ci` and `npm run validate` before opening a pull request.
+
