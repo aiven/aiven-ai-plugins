@@ -1,6 +1,6 @@
 # Aiven AI Plugins
 
-A plugin for Claude, Cursor, Codex and Antigravity to easily manage services at Aiven -  
+A plugin for Claude, Cursor, ChatGPT, Codex and Antigravity to easily manage services at Aiven -  
 Deploy managed PostgreSQL, Kafka, OpenSearch, ClickHouse, and other databases, streaming, and apps. Free tier available, up and running in minutes.
 
 ## Install
@@ -18,14 +18,16 @@ Deploy managed PostgreSQL, Kafka, OpenSearch, ClickHouse, and other databases, s
 
 Until the plugin is official, see [Local development](#cursor-1) below.
 
-### Codex
+### ChatGPT and Codex
+
+ChatGPT and Codex share one plugin directory. Until the plugin is listed there, add it from GitHub with the Codex CLI:
 
 ```bash
 codex plugin marketplace add aiven/aiven-ai-plugins
 codex plugin add aiven@aiven
 ```
 
-Sign in to Aiven when Codex prompts you, then ask the agent to help you get started with Aiven.
+The marketplace also shows up as a source in the Plugins Directory in Codex and in Work mode in the ChatGPT desktop app. Sign in to Aiven when prompted, then ask the agent to help you get started with Aiven.
 
 ### Antigravity
 
