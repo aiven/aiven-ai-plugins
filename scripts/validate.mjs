@@ -45,8 +45,13 @@ const OPENAI_INTERFACE_FIELDS = [
   "logo",
 ];
 
-// Files that declare the Aiven MCP server, and where its URL is.
-const MCP_FILES = [".mcp.json", "mcp.json", "mcp_config.json"];
+// Files that declare the Aiven MCP server. Each host spells the URL field
+// and transport differently.
+const MCP_FILES = [
+  { file: ".mcp.json", urlField: "url", type: "http" }, // Claude Code, Cursor
+  { file: "mcp.json", urlField: "url", type: "streamable-http" }, // Agent Plugins, ChatGPT, Codex
+  { file: "mcp_config.json", urlField: "serverUrl" }, // Antigravity
+];
 
 // Published JSON Schemas to check manifests against.
 const SCHEMAS = [
@@ -139,12 +144,20 @@ function checkManifests() {
     fail(".agents/plugins/marketplace.json", `no plugin named "${PLUGIN_NAME}"`);
   }
 
-  for (const file of MCP_FILES) {
+  for (const { file, urlField, type } of MCP_FILES) {
     const json = readJson(file);
     if (!json) continue;
     const server = json.mcpServers?.[PLUGIN_NAME];
-    const url = server?.url ?? server?.serverUrl ?? server?.httpUrl;
-    if (url !== MCP_URL) fail(file, `MCP server "${PLUGIN_NAME}" URL is ${url}, expected ${MCP_URL}`);
+    if (!server) {
+      fail(file, `no MCP server named "${PLUGIN_NAME}"`);
+      continue;
+    }
+    if (server[urlField] !== MCP_URL) {
+      fail(file, `mcpServers.${PLUGIN_NAME}.${urlField} is ${server[urlField]}, expected ${MCP_URL}`);
+    }
+    if (type && server.type !== type) {
+      fail(file, `mcpServers.${PLUGIN_NAME}.type is ${server.type}, expected "${type}"`);
+    }
   }
 }
 

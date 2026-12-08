@@ -20,7 +20,7 @@ Rules for the manifests:
 
 - The root `plugin.json` schema is closed. Only `$schema`, `name`, `version`, `description`, `author`, `homepage`, `repository`, `license`, `keywords` and `extensions` are allowed. Host-specific settings go in that host's own manifest, or under a reverse-domain key in `extensions`.
 - ChatGPT and Codex read their listing details (display name, descriptions, starter prompts, logo) from `extensions.com.openai.interface` in the root `plugin.json`. Don't add a `.codex-plugin/plugin.json`: OpenAI ignores it when the root manifest has that section, and the checks fail if it exists.
-- `mcp.json` uses the `streamable-http` transport name. `.mcp.json` uses `http`, which is the spelling Claude Code and Cursor expect. Both point at the same URL.
+- The three MCP files point at the same server but use each host's spelling: `.mcp.json` has `"type": "http"` and `url` (Claude Code, Cursor), `mcp.json` has `"type": "streamable-http"` and `url` (Agent Plugins, ChatGPT, Codex), and `mcp_config.json` has `serverUrl` (Antigravity).
 - Every manifest uses the plugin name `aiven` and the same version as `package.json`.
 
 ## Writing skills
