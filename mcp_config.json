@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "aiven": {
-      "url": "https://mcp.aiven.live/mcp"
+      "serverUrl": "https://mcp.aiven.live/mcp"
     }
   }
 }

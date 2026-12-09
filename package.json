@@ -1,0 +1,19 @@
+{
+  "name": "aiven-ai-plugins",
+  "version": "1.0.6",
+  "private": true,
+  "description": "Aiven plugin and agent skills for Claude, Cursor, Codex and Antigravity",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1",
+    "skills-ref": "0.1.5"
+  }
+}
