@@ -18,14 +18,14 @@ The API needs the email address of the only person who may claim the project. Th
 curl -sS -X POST https://api.aiven.io/v1/claimable/project \
   -H 'Content-Type: application/json' \
   -d '{"email": "person@example.com", "service_type": "pg"}' \
-  -o .aiven-claimable.json -w '%{http_code}\n'
+  -o .aiven-claimable.json
 ```
 
 - `service_type` must be `pg`.
 - `project_name` (pattern `^[a-z][-a-z0-9]{0,62}$`) and `service_name` (pattern `^[a-z][-a-z0-9]{0,63}$`) are optional. Leave them out unless the user asked for names; the API generates them.
 - The response is written to a file so the password never appears in your output. Add `.aiven-claimable.json` to `.gitignore` before you run this, and delete the file once `.env` is written.
 
-A `201` response holds:
+A successful response holds:
 
 | Field | Use |
 | --- | --- |
@@ -85,22 +85,17 @@ Make claiming the next step. Show a fresh claim link and wait for the human to c
 
 ## After the claim
 
-Once the project is claimed, reading it returns `404` and the access token stops working. The service now belongs to the human's organization.
+Once the project is claimed, the access token stops working and reading the project fails. The service now belongs to the human's organization.
 
 - Remove `AIVEN_CLAIMABLE_TOKEN` and `AIVEN_CLAIMABLE_EXPIRES` from `.env`.
 - To manage the service from here on, connect the Aiven MCP server with the human's account: follow [authenticate.md](authenticate.md).
 
-## Errors
+## When a call fails
 
-| Call | Status | Meaning | What to do |
-| --- | --- | --- | --- |
-| Create | `400` | Invalid request | Check the body: `email` and `service_type: "pg"` are required, and names must match the patterns. |
-| Create | `403` | Service type not available | Stop, and tell the human that claimable projects can't create this service right now. |
-| Create | `404` | Claimable projects are turned off | Tell the human to sign up at https://console.aiven.io/signup, then follow [authenticate.md](authenticate.md). |
-| Create | `409` | Project name taken | Retry without `project_name` and `service_name`. |
-| Create | `429` or `5xx` | Rate limited or temporary error | Wait a minute and retry once. If it fails again, report the error. |
-| Read | `401` | Token missing, wrong or expired | Check `AIVEN_CLAIMABLE_TOKEN`. If it has expired, no new claim links can be made: tell the human. |
-| Read | `404` | Project claimed, missing or feature turned off | If the human says they claimed it, follow "After the claim". Otherwise report it. |
-| Read | `410` | Past `expire_time` | The project is being deleted. Tell the human the database is gone, and offer to create a new one. |
+Error responses explain what went wrong. Read them, act on what they say, and tell the human if you can't fix it. In particular:
 
-Error responses have a `message` and an `errors` array with an `error_code` for each error.
+- **The request was invalid**, for example a name that doesn't match its pattern: fix it and retry. If a name is taken, leave out `project_name` and `service_name` so the API generates them.
+- **A temporary error or rate limit:** wait a minute and retry once. If it fails again, report the error.
+- **Claimable projects aren't available:** tell the human to sign up at https://console.aiven.io/signup, then follow [authenticate.md](authenticate.md).
+- **The token has expired or the project has expired:** no new claim links can be made. Tell the human, and offer to create a new project if the old one is gone.
+- **Never create a second project** to work around an error on the first, unless the first has expired or the human asks for a new one.

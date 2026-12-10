@@ -82,5 +82,5 @@ As soon as a service exists, tell the human:
 ## When things go wrong
 
 - **An MCP or CLI call fails for a signed-in user:** report the error and retry once. Don't switch to a claimable project.
-- **Creating a claimable project fails:** see the error table in [references/claimable-project.md](references/claimable-project.md). Only when the feature is unavailable, send the human to https://console.aiven.io/signup and tell them what you'll do once they've signed up.
+- **Creating a claimable project fails:** read the error and follow "When a call fails" in [references/claimable-project.md](references/claimable-project.md). Only when the feature is unavailable, send the human to https://console.aiven.io/signup and tell them what you'll do once they've signed up.
 - **For anything else about Aiven,** read the docs at https://aiven.io/docs/llms.txt. Every docs page is also available as Markdown by adding `.md` to its URL.
