@@ -61,8 +61,8 @@ What you can do without an account depends on what the task needs.
 1. Get the email of the person who will claim the project. Ask once. If nobody can answer, use `git config user.email`, and tell the human which address you used.
 2. Create the project with one PostgreSQL service.
 3. Write the connection details to `.env` straight away. The password is returned only once.
-4. Get a claim link and show it to the human right away, with the time the project will be deleted.
-5. Keep building, with the aiven-postgresql skill if it's installed. Before any production deploy, make claiming the next step.
+4. Get a claim link and show it to the human right away, with the times the database will be powered off (about an hour after creation) and the project deleted.
+5. Do the work that needs the database first, with the aiven-postgresql skill if it's installed. After power-off, the human has to claim the project and power the service on before you can use it again. Before any production deploy, make claiming the next step.
 
 **The task needs another service (Kafka, Valkey, OpenSearch, ClickHouse, MySQL or an app): the user needs an account.** Claimable projects only create PostgreSQL.
 
@@ -76,7 +76,7 @@ As soon as a service exists, tell the human:
 
 - what you created: the service type, and its project and service names
 - where the connection details are (for example `DATABASE_URL` in `.env`) and that they are not committed
-- for a claimable project: that it's temporary, the exact time it will be deleted unless claimed, the claim link and that it expires within minutes (ask the agent for a new one), and which email address must be used to claim it
+- for a claimable project: that it's temporary, the time the database will be powered off (about an hour after creation, with no data lost), the exact time it will be deleted unless claimed, the claim link and that it expires within 30 minutes (ask the agent for a new one), and which email address must be used to claim it
 - for a claimable project: that it runs in the EU, and that after claiming they can choose their own cloud and region
 
 ## When things go wrong

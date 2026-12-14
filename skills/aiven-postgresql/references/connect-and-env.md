@@ -32,6 +32,7 @@ A new service takes a few minutes to start. Test the connection rather than gues
 - If the server isn't reachable yet, retry with increasing gaps (for example 5, 10, 20, 40 and 60 seconds), for up to about 5 minutes. You can also check that `state` is `RUNNING` (MCP: `aiven_service_get`; CLI: `avn service get <name> --json`).
 - Meanwhile, carry on with work that doesn't need the database, such as writing the schema or migrations.
 - If it still fails after about 5 minutes, tell the user what you created and that the database isn't responding yet. Don't create another service.
+- **Claimable project:** if `AIVEN_CLAIMABLE_POWEROFF` in `.env` has passed, the service has been powered off at the end of its build window. Don't retry: the human needs to claim the project and power the service on. See the aiven-getting-started skill's `references/claimable-project.md`.
 
 ## 3. Connect with TLS verification on
 
