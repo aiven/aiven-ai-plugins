@@ -49,3 +49,5 @@ Run `npm ci` once, then `npm run validate` before opening a pull request. CI run
 ## Releases
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `chore:`). On every push to `main`, release-please opens or updates a release pull request that bumps the version in `package.json` and every manifest and adds the changes to `CHANGELOG.md`. Merging that pull request tags the release. Don't edit version numbers by hand.
+
+Each release also gets one `<skill>.tar.gz` per skill and an `index.json` attached as assets, built by `scripts/build-release.mjs`. The index follows the [Agent Skills discovery spec](https://github.com/cloudflare/agent-skills-discovery-rfc) (v0.2.0), with each skill's URL pointing at that release's archive and a SHA-256 digest of it. aiven.io serves the latest release's `index.json` at `/.well-known/agent-skills/index.json`. The archives are reproducible: the same files always give the same digest. Run `npm run build:release -- v0.0.0` to try it locally; it needs GNU tar, so on macOS run `brew install gnu-tar` first (the script uses `gtar` when it's installed).
