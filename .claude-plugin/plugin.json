@@ -8,6 +8,7 @@
     "url": "https://aiven.io"
   },
   "homepage": "https://aiven.io",
+  "privacyPolicyUrl": "https://aiven.io/privacy",
   "repository": "https://github.com/aiven/aiven-ai-plugins",
   "license": "Apache-2.0",
   "keywords": ["aiven", "postgres", "pg", "kafka", "database", "streaming", "cloud", "opensearch", "clickhouse", "valkey", "kafka-connect", "apps"]
