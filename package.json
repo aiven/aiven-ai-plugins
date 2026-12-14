@@ -9,7 +9,8 @@
     "node": ">=26"
   },
   "scripts": {
-    "validate": "node scripts/validate.mjs"
+    "validate": "node scripts/validate.mjs",
+    "build:release": "node scripts/build-release.mjs"
   },
   "devDependencies": {
     "ajv": "8.17.1",

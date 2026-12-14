@@ -9,6 +9,7 @@ import process from "node:process";
 import Ajv from "ajv";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
+import { parseFrontmatter } from "./lib/frontmatter.mjs";
 
 const root = process.cwd();
 const errors = [];
@@ -190,29 +191,13 @@ async function checkSchemas() {
   }
 }
 
-function parseFrontmatter(file, text) {
-  const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
-  if (!match) {
+function readFrontmatter(file, text) {
+  const parsed = parseFrontmatter(text);
+  if (!parsed) {
     fail(file, "missing YAML frontmatter");
     return { fields: {}, body: text };
   }
-  // Minimal parser for the top-level keys we check. skills-ref does the full
-  // YAML validation.
-  const fields = {};
-  let current = null;
-  let block = false; // inside a folded (>), literal (|) or nested value
-  for (const line of match[1].split(/\r?\n/)) {
-    const key = line.match(/^([A-Za-z][\w-]*):\s*(.*)$/);
-    if (key) {
-      current = key[1];
-      const value = key[2].trim();
-      block = ["", ">", ">-", "|", "|-"].includes(value);
-      fields[current] = block ? "" : value.replace(/^["']|["']$/g, "");
-    } else if (current && block && /^\s+\S/.test(line)) {
-      fields[current] = `${fields[current]} ${line.trim()}`.trim();
-    }
-  }
-  return { fields, body: text.slice(match[0].length) };
+  return parsed;
 }
 
 function checkMarkdownLinks(file) {
@@ -243,7 +228,7 @@ function checkSkills() {
       continue;
     }
 
-    const { fields, body } = parseFrontmatter(file, readFileSync(path.join(root, file), "utf8"));
+    const { fields, body } = readFrontmatter(file, readFileSync(path.join(root, file), "utf8"));
     if (fields.name !== name) fail(file, `name is "${fields.name}", expected the folder name "${name}"`);
     if (!SKILL_NAME_PATTERN.test(name)) fail(file, `skill names start with "aiven-" and use lowercase letters, digits and hyphens`);
     if (!fields.description) fail(file, "description is missing");
