@@ -9,7 +9,7 @@
       "extra-files": [
         {
           "type": "json",
-          "path": "package.json",
+          "path": "tools/package.json",
           "jsonpath": "$.version"
         },
         {

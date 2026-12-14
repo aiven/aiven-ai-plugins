@@ -16,12 +16,16 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version-file: .node-version
+          node-version-file: tools/.node-version
           cache: npm
+          cache-dependency-path: tools/package-lock.json
 
       - run: npm ci
+        working-directory: tools
 
       - run: npm run validate
+        working-directory: tools
 
       # Check that every skill packs into a release archive and index.
       - run: npm run build:release -- v0.0.0
+        working-directory: tools

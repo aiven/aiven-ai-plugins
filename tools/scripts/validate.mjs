@@ -1,17 +1,20 @@
 #!/usr/bin/env node
 // Validates the plugin manifests and skills in this repository.
-// Run with `npm run validate`. CI runs it on every pull request.
+// Run with `npm run validate` from the tools/ folder. CI runs it on every pull request.
 
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import { fileURLToPath } from "node:url";
 import Ajv from "ajv";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import { parseFrontmatter } from "./lib/frontmatter.mjs";
 
-const root = process.cwd();
+// The repository root, two levels up from tools/scripts/.
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+const toolsDir = path.join(root, "tools");
 const errors = [];
 const fail = (file, message) => errors.push(`${file}: ${message}`);
 
@@ -21,7 +24,7 @@ const MCP_URL = "https://mcp.aiven.live/mcp";
 // Every manifest that carries the plugin version. release-please updates
 // all of them together (see release-please-config.json).
 const VERSIONED_FILES = [
-  "package.json",
+  "tools/package.json",
   "plugin.json",
   ".claude-plugin/plugin.json",
   ".cursor-plugin/plugin.json",
@@ -29,7 +32,7 @@ const VERSIONED_FILES = [
 ];
 
 // Plugin manifests that must use the same plugin name.
-const PLUGIN_MANIFESTS = VERSIONED_FILES.filter((file) => file !== "package.json");
+const PLUGIN_MANIFESTS = VERSIONED_FILES.filter((file) => file !== "tools/package.json");
 
 // Fields ChatGPT and Codex need to list the plugin.
 const OPENAI_INTERFACE_FIELDS = [
@@ -93,14 +96,21 @@ function checkPathExists(file, field, value) {
 }
 
 function checkManifests() {
-  const pkg = readJson("package.json");
+  // Claude Code installs the packages in a lockfile at the plugin root when
+  // someone installs the plugin, and the Claude plugin directory holds such a
+  // version for review. The dev tooling lives in tools/ instead.
+  for (const file of ["package.json", "package-lock.json", "npm-shrinkwrap.json", "bun.lock", "bun.lockb"]) {
+    if (existsSync(path.join(root, file))) fail(file, "move it into tools/: a package file at the repository root is installed with the plugin");
+  }
+
+  const pkg = readJson("tools/package.json");
   const version = pkg?.version;
 
   for (const file of VERSIONED_FILES) {
     const json = readJson(file);
     if (!json) continue;
     if (json.version !== version) {
-      fail(file, `version is ${json.version}, expected ${version} (from package.json)`);
+      fail(file, `version is ${json.version}, expected ${version} (from tools/package.json)`);
     }
   }
 
@@ -245,7 +255,8 @@ function checkSkills() {
 
     for (const markdown of listMarkdown(dir)) checkMarkdownLinks(markdown);
 
-    const result = spawnSync(path.join(root, "node_modules", ".bin", "skills-ref"), ["validate", dir], {
+    const result = spawnSync(path.join(toolsDir, "node_modules", ".bin", "skills-ref"), ["validate", dir], {
+      cwd: root,
       encoding: "utf8",
     });
     if (result.status !== 0) fail(dir, `skills-ref: ${(result.stderr || result.stdout).trim()}`);

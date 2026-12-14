@@ -3,7 +3,7 @@
 // Agent Skills discovery index (https://github.com/cloudflare/agent-skills-discovery-rfc)
 // whose URLs point at the GitHub release for the given tag.
 //
-// Usage: node scripts/build-release.mjs <tag>, for example v1.1.0
+// Usage, from the tools/ folder: npm run build:release -- <tag>, for example v1.1.0
 //
 // The release workflow runs this and uploads dist/ to the release. aiven.io
 // serves the index.json from the latest release at
@@ -17,6 +17,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import { fileURLToPath } from "node:url";
 import { parseFrontmatter } from "./lib/frontmatter.mjs";
 
 const REPOSITORY = "aiven/aiven-ai-plugins";
@@ -34,11 +35,12 @@ const MAX_DESCRIPTION_LENGTH = 1024;
 
 const tag = process.argv[2];
 if (!tag || !/^v\d+\.\d+\.\d+/.test(tag)) {
-  console.error("Usage: node scripts/build-release.mjs <tag>, for example v1.1.0");
+  console.error("Usage: npm run build:release -- <tag>, for example v1.1.0");
   process.exit(1);
 }
 
-const root = process.cwd();
+// The repository root, two levels up from tools/scripts/. dist/ is written there.
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const skillsDir = path.join(root, "skills");
 const distDir = path.join(root, "dist");
 rmSync(distDir, { recursive: true, force: true });
