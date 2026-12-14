@@ -12,12 +12,15 @@ The Aiven plugin for AI coding agents: Claude Code, Cursor, ChatGPT, Codex and A
 
 ### Claude Code
 
-1. Add the marketplace (needed until official):
+1. Install the plugin from Anthropic's official marketplace, which Claude Code includes:
    ```
-   /plugin marketplace add aiven/aiven-ai-plugins
+   /plugin install aiven@claude-plugins-official
    ```
-2. Run `/plugins`, search for "aiven", and select it to install.
-3. Ask the agent to help you get started with Aiven — it will guide you through authentication and setup.
+   Or run `/plugin`, search for "aiven", and select it.
+2. Run `/mcp`, select **aiven**, and sign in to Aiven in your browser.
+3. Ask the agent to help you get started with Aiven.
+
+The official listing updates after each release. To follow this repository directly instead, add it as a marketplace with `/plugin marketplace add aiven/aiven-ai-plugins` and install `aiven@aiven-ai-plugins`.
 
 ### Cursor
 
@@ -98,5 +101,5 @@ Antigravity reads `.antigravity-plugin/plugin.json` and `mcp_config.json`, and i
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and [AGENTS.md](AGENTS.md) for how the repository is organized and the rules for writing skills. Run `npm ci` and `npm run validate` before opening a pull request.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and [AGENTS.md](AGENTS.md) for how the repository is organized and the rules for writing skills. Run `npm ci` and `npm run validate` in the `tools/` folder before opening a pull request.
 

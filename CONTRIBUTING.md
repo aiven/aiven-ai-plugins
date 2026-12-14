@@ -6,9 +6,10 @@ Thanks for helping improve the Aiven plugin. [AGENTS.md](AGENTS.md) describes ho
 
 1. Fork the repository and create a branch from `main`.
 2. Make your change. For a new skill, add `skills/aiven-<name>/SKILL.md` and put any detail in `skills/aiven-<name>/references/`.
-3. Install the tools and run the checks:
+3. Install the tools and run the checks from the `tools/` folder:
 
    ```bash
+   cd tools
    npm ci
    npm run validate
    ```

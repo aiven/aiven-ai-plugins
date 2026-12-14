@@ -34,12 +34,15 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version-file: .node-version
+          node-version-file: tools/.node-version
           cache: npm
+          cache-dependency-path: tools/package-lock.json
 
       - run: npm ci
+        working-directory: tools
 
       - run: npm run build:release -- "$TAG"
+        working-directory: tools
         env:
           TAG: ${{ needs.release-please.outputs.tag_name }}
 
@@ -47,3 +50,11 @@ jobs:
         env:
           TAG: ${{ needs.release-please.outputs.tag_name }}
           GH_TOKEN: ${{ github.token }}
+
+      # Move the stable tag to this release. The Claude plugin directory tracks
+      # stable, so only released versions reach the listing.
+      - run: |
+          git tag --force stable "$TAG"
+          git push --force origin refs/tags/stable
+        env:
+          TAG: ${{ needs.release-please.outputs.tag_name }}

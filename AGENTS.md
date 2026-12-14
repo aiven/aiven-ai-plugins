@@ -21,7 +21,7 @@ Rules for the manifests:
 - The root `plugin.json` schema is closed. Only `$schema`, `name`, `version`, `description`, `author`, `homepage`, `repository`, `license`, `keywords` and `extensions` are allowed. Host-specific settings go in that host's own manifest, or under a reverse-domain key in `extensions`.
 - ChatGPT and Codex read their listing details (display name, descriptions, starter prompts, logo) from `extensions.com.openai.interface` in the root `plugin.json`. Don't add a `.codex-plugin/plugin.json`: OpenAI ignores it when the root manifest has that section, and the checks fail if it exists.
 - The three MCP files point at the same server but use each host's spelling: `.mcp.json` has `"type": "http"` and `url` (Claude Code, Cursor), `mcp.json` has `"type": "streamable-http"` and `url` (Agent Plugins, ChatGPT, Codex), and `mcp_config.json` has `serverUrl` (Antigravity).
-- Every manifest uses the plugin name `aiven` and the same version as `package.json`.
+- Every manifest uses the plugin name `aiven` and the same version as `tools/package.json`.
 
 ## Writing skills
 
@@ -37,9 +37,11 @@ Rules for the manifests:
 
 ## Checks
 
-Run `npm ci` once, then `npm run validate` before opening a pull request. CI runs the same script. It checks:
+The development tooling lives in `tools/`, outside the files the plugin loads. Keep `package.json` and lockfiles out of the repository root: Claude Code installs the packages in a lockfile at the plugin root when someone installs the plugin, and the Claude plugin directory holds such a version for review.
 
-- every manifest parses, uses the name `aiven` and carries the version in `package.json`
+In `tools/`, run `npm ci` once, then `npm run validate` before opening a pull request. CI runs the same script. It checks:
+
+- every manifest parses, uses the name `aiven` and carries the version in `tools/package.json`, and there's no `package.json` or lockfile at the repository root
 - the manifests that have a published JSON Schema match it
 - file paths in the manifests exist
 - every MCP configuration points at the same server URL
@@ -48,6 +50,6 @@ Run `npm ci` once, then `npm run validate` before opening a pull request. CI run
 
 ## Releases
 
-Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `chore:`). On every push to `main`, release-please opens or updates a release pull request that bumps the version in `package.json` and every manifest and adds the changes to `CHANGELOG.md`. Merging that pull request tags the release. Don't edit version numbers by hand.
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `chore:`). On every push to `main`, release-please opens or updates a release pull request that bumps the version in `tools/package.json` and every manifest and adds the changes to `CHANGELOG.md`. Merging that pull request tags the release. Don't edit version numbers by hand.
 
-Each release also gets one `<skill>.tar.gz` per skill and an `index.json` attached as assets, built by `scripts/build-release.mjs`. The index follows the [Agent Skills discovery spec](https://github.com/cloudflare/agent-skills-discovery-rfc) (v0.2.0), with each skill's URL pointing at that release's archive and a SHA-256 digest of it. aiven.io serves the latest release's `index.json` at `/.well-known/agent-skills/index.json`. The archives are reproducible: the same files always give the same digest. Run `npm run build:release -- v0.0.0` to try it locally; it needs GNU tar, so on macOS run `brew install gnu-tar` first (the script uses `gtar` when it's installed).
+Each release also gets one `<skill>.tar.gz` per skill and an `index.json` attached as assets, built by `tools/scripts/build-release.mjs`. The index follows the [Agent Skills discovery spec](https://github.com/cloudflare/agent-skills-discovery-rfc) (v0.2.0), with each skill's URL pointing at that release's archive and a SHA-256 digest of it. aiven.io serves the latest release's `index.json` at `/.well-known/agent-skills/index.json`. The archives are reproducible: the same files always give the same digest. The release workflow then moves the `stable` tag to the new release; the Claude plugin directory tracks `stable`, so only released versions reach the listing. In `tools/`, run `npm run build:release -- v0.0.0` to try it locally; it needs GNU tar, so on macOS run `brew install gnu-tar` first (the script uses `gtar` when it's installed).
