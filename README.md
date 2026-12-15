@@ -1,6 +1,6 @@
 # Aiven AI Plugins
 
-The Aiven plugin for AI coding agents: Claude Code, ChatGPT, Codex and Antigravity. Deploy managed PostgreSQL, Kafka, OpenSearch, ClickHouse and other databases, streaming and apps from your agent. Free tier available, up and running in minutes.
+The Aiven plugin for AI coding agents: Claude Code, Cursor, ChatGPT, Codex and Antigravity. Deploy managed PostgreSQL, Kafka, OpenSearch, ClickHouse and other databases, streaming and apps from your agent. Free tier available, up and running in minutes.
 
 ## What's included
 
@@ -21,6 +21,18 @@ The Aiven plugin for AI coding agents: Claude Code, ChatGPT, Codex and Antigravi
 3. Ask the agent to help you get started with Aiven.
 
 The official listing updates after each release. To follow this repository directly instead, add it as a marketplace with `/plugin marketplace add aiven/aiven-ai-plugins` and install `aiven@aiven-ai-plugins`.
+
+### Cursor
+
+Until the plugin is listed in the Cursor Marketplace, copy it into Cursor's local plugins folder:
+
+```bash
+git clone https://github.com/aiven/aiven-ai-plugins
+mkdir -p ~/.cursor/plugins/local
+rsync -a --exclude .git --exclude tools aiven-ai-plugins/ ~/.cursor/plugins/local/aiven/
+```
+
+Cursor doesn't load a symlink to a folder elsewhere on disk, so copy the files. Run **Developer: Reload Window**, open **Customize**, select **Aiven** and sign in to the **aiven** MCP server. Then ask the agent to help you get started with Aiven.
 
 ### ChatGPT and Codex
 
@@ -56,6 +68,7 @@ To add only the MCP server, follow the setup steps for your client in the [Aiven
 ## Update
 
 - **Claude Code:** `/plugin marketplace update aiven-ai-plugins`, then update the plugin from `/plugin`.
+- **Cursor:** pull the repository and run the same `rsync` command again, then reload the window.
 - **Skills installed with the skills CLI:** `npx skills update`.
 - **Other clients:** reinstall with the same command you used to install.
 
