@@ -21,6 +21,8 @@ The Aiven MCP server acts with the permissions of the Aiven account you sign in 
 
 To give the agent read tools only, use `https://mcp.aiven.live/mcp?read_only=true` as the server URL. The full tool list is in the [Aiven MCP docs](https://aiven.io/docs/tools/mcp-server.md).
 
+The `aiven-getting-started` skill can also create a temporary PostgreSQL project for someone who has no Aiven account. For that, the agent calls `https://api.aiven.io` over HTTPS and sends the email address of the person who will claim the project. It stores the connection details in a local `.env` file.
+
 ## Install
 
 ### Claude Code
@@ -70,11 +72,7 @@ Sign in to Aiven in the browser when prompted, then ask the agent to help you ge
 
 ### Other agents
 
-Install the skills on their own with the [skills CLI](https://skills.sh), which supports most agents that read Agent Skills:
-
-```bash
-npx skills add aiven/aiven-ai-plugins
-```
+Install the skills on their own with the [skills CLI](https://skills.sh), which supports most agents that read Agent Skills. Follow its install instructions and add the `aiven/aiven-ai-plugins` repository.
 
 To add only the MCP server, follow the setup steps for your client in the [Aiven MCP docs](https://aiven.io/docs/tools/mcp-server.md).
 
@@ -82,7 +80,7 @@ To add only the MCP server, follow the setup steps for your client in the [Aiven
 
 - **Claude Code:** `/plugin marketplace update aiven-ai-plugins`, then update the plugin from `/plugin`.
 - **Cursor:** pull the repository and run the same `rsync` command again, then reload the window.
-- **Skills installed with the skills CLI:** `npx skills update`.
+- **Skills installed with the skills CLI:** use its update command, described at [skills.sh](https://skills.sh).
 - **Other clients:** reinstall with the same command you used to install.
 
 ## Local development
