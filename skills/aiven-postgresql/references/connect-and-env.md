@@ -29,7 +29,7 @@ If the project already has a `DATABASE_URL` the user wants to keep, ask before r
 A new service takes a few minutes to start. Test the connection rather than guessing:
 
 - Run `SELECT 1` with `DATABASE_URL` and the CA, using `psql` or the project's driver.
-- If the server isn't reachable yet, retry with increasing gaps (for example 5, 10, 20, 40 and 60 seconds), for up to about 5 minutes. You can also check that `state` is `RUNNING` (MCP: `aiven_service_get`; CLI: `avn service get <name> --json`).
+- If the server isn't reachable yet, retry with increasing gaps (for example 5, 10, 20, 40 and 60 seconds), for up to about 5 minutes. You can also check that `state` is `RUNNING` (MCP: `aiven_service_get`; CLI: `avn service get <name> --format '{state}'`).
 - Meanwhile, carry on with work that doesn't need the database, such as writing the schema or migrations.
 - If it still fails after about 5 minutes, tell the user what you created and that the database isn't responding yet. Don't create another service.
 - **Claimable project:** if `AIVEN_CLAIMABLE_POWEROFF` in `.env` has passed, the service has been powered off at the end of its build window. Don't retry: the human needs to claim the project and power the service on. See the aiven-getting-started skill's `references/claimable-project.md`.

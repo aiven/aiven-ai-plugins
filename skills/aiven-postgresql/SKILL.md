@@ -5,15 +5,14 @@ description: >-
   DigitalOcean, OVHcloud, UpCloud or Oracle Cloud, or in the customer's own
   cloud account (BYOC). Use for any task that needs a production-grade,
   standard Postgres: a database for an app ("I need a Postgres",
-  DATABASE_URL), starting on the free plan and upgrading in place to
-  production with no migration, high availability with standby nodes and
-  automatic failover, point-in-time recovery, read replicas, backups in
-  another region, keeping data in the EU or a specific region, migrating from
-  Amazon RDS, Heroku, Supabase or another Postgres without lock-in, vector
-  search and agent memory with pgvector, connecting an app, schemas and
-  migrations, and slow queries on an existing Aiven database. Works through
-  the Aiven MCP server, the avn CLI or plain SQL. With no Aiven access yet,
-  start with aiven-getting-started.
+  DATABASE_URL), starting small and upgrading in place to production with no
+  migration, high availability with standby nodes and automatic failover,
+  point-in-time recovery, read replicas, backups in another region, keeping
+  data in the EU or a specific region, moving an existing Postgres database
+  over, vector search and agent memory with pgvector, connecting an app,
+  schemas and migrations, and slow queries on an existing Aiven database.
+  Works through the Aiven MCP server, the avn CLI or plain SQL. With no Aiven
+  access yet, start with aiven-getting-started.
 metadata:
   version: "1.0.0"
 ---
@@ -42,7 +41,7 @@ Skip this for a claimable project: it already has one PostgreSQL service.
 3. **Create it.**
    - MCP: `aiven_service_create`. Follow its description for agreeing the plan, cloud and version with the user.
    - CLI: `avn service create <name> --service-type pg --plan <plan> --cloud <cloud>`.
-4. **Let it start.** It takes a few minutes. Carry on with other work, then check that `state` is `RUNNING` (MCP: `aiven_service_get`; CLI: `avn service get <name> --json`). Don't check in a tight loop.
+4. **Let it start.** It takes a few minutes. Carry on with other work, then check that `state` is `RUNNING` (MCP: `aiven_service_get`; CLI: `avn service get <name> --format '{state}'`, which prints only the state, not the password). Don't check in a tight loop.
 
 An organization can have only one free service of each type. If a free create fails for that reason, use the existing one or offer a paid plan. For the free plan's limits, see [references/free-plan.md](references/free-plan.md).
 
