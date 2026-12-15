@@ -29,6 +29,12 @@ jobs:
       # Anthropic's own check of the Claude manifests and marketplace.
       - run: npx -y @anthropic-ai/claude-code@2.1.347 plugin validate .
 
+      # Google's check of the Antigravity manifest. No --strict: it warns about
+      # the other hosts' files, which Antigravity ignores.
+      - run: |
+          curl -fsSL https://antigravity.google/install.sh | bash
+          ~/.local/bin/agy plugin validate --json .
+
       # Check that every skill packs into a release archive and index.
       - run: npm run build:release -- v0.0.0
         working-directory: tools
