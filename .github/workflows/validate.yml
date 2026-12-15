@@ -26,6 +26,9 @@ jobs:
       - run: npm run validate
         working-directory: tools
 
+      # Anthropic's own check of the Claude manifests and marketplace.
+      - run: npx -y @anthropic-ai/claude-code@2.1.347 plugin validate .
+
       # Check that every skill packs into a release archive and index.
       - run: npm run build:release -- v0.0.0
         working-directory: tools
