@@ -24,7 +24,6 @@ const MCP_URL = "https://mcp.aiven.live/mcp";
 // Every manifest that carries the plugin version. release-please updates
 // all of them together (see release-please-config.json).
 const VERSIONED_FILES = [
-  "tools/package.json",
   "plugin.json",
   ".claude-plugin/plugin.json",
   ".cursor-plugin/plugin.json",
@@ -32,7 +31,7 @@ const VERSIONED_FILES = [
 ];
 
 // Plugin manifests that must use the same plugin name.
-const PLUGIN_MANIFESTS = VERSIONED_FILES.filter((file) => file !== "tools/package.json");
+const PLUGIN_MANIFESTS = VERSIONED_FILES;
 
 // Fields ChatGPT and Codex need to list the plugin.
 const OPENAI_INTERFACE_FIELDS = [
@@ -103,14 +102,14 @@ function checkManifests() {
     if (existsSync(path.join(root, file))) fail(file, "move it into tools/: a package file at the repository root is installed with the plugin");
   }
 
-  const pkg = readJson("tools/package.json");
-  const version = pkg?.version;
+  // The root plugin.json holds the version; the other manifests must match it.
+  const version = readJson("plugin.json")?.version;
 
   for (const file of VERSIONED_FILES) {
     const json = readJson(file);
     if (!json) continue;
     if (json.version !== version) {
-      fail(file, `version is ${json.version}, expected ${version} (from tools/package.json)`);
+      fail(file, `version is ${json.version}, expected ${version} (from plugin.json)`);
     }
   }
 
