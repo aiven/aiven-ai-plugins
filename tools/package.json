@@ -1,6 +1,5 @@
 {
   "name": "aiven-ai-plugins",
-  "version": "1.0.6",
   "private": true,
   "description": "Development tooling for the Aiven plugin: validation and release packaging. Not part of the installed plugin.",
   "license": "Apache-2.0",
