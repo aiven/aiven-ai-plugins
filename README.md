@@ -7,6 +7,7 @@ The Aiven plugin for AI coding agents: Claude Code, Cursor, ChatGPT, Codex and A
 - **The Aiven MCP server** (`https://mcp.aiven.live/mcp`), which lets the agent create and manage services, query PostgreSQL, work with Kafka topics and deploy apps. See the [Aiven MCP docs](https://aiven.io/docs/tools/mcp-server.md).
 - **Agent skills** in [`skills/`](skills/), which teach the agent how to use Aiven well:
   - `aiven-getting-started`: gets the agent to a working Aiven service, with or without an Aiven account.
+  - `aiven-postgresql`: creates, connects, migrates and queries Aiven for PostgreSQL, and takes it to production.
 
 ## What the agent can do in your Aiven account
 
