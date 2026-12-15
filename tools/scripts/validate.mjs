@@ -42,6 +42,7 @@ const OPENAI_INTERFACE_FIELDS = [
   "category",
   "capabilities",
   "websiteURL",
+  "supportURL",
   "privacyPolicyURL",
   "termsOfServiceURL",
   "defaultPrompt",
@@ -139,6 +140,12 @@ function checkManifests() {
   } else {
     for (const field of OPENAI_INTERFACE_FIELDS) {
       if (openai.interface[field] === undefined) fail("plugin.json", `extensions.com.openai.interface.${field} is missing`);
+    }
+    // The OpenAI dashboard refuses a longer name or subtitle at submission.
+    for (const field of ["displayName", "shortDescription"]) {
+      if (openai.interface[field]?.length > 30) {
+        fail("plugin.json", `extensions.com.openai.interface.${field} must be 30 characters or fewer`);
+      }
     }
     for (const field of ["logo", "composerIcon"]) {
       const value = openai.interface[field];

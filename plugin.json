@@ -28,7 +28,7 @@
     "com.openai": {
       "interface": {
         "displayName": "Aiven",
-        "shortDescription": "Managed PostgreSQL, Kafka and apps",
+        "shortDescription": "PostgreSQL, Kafka and apps",
         "longDescription": "Deploy and manage PostgreSQL, Apache Kafka, OpenSearch, ClickHouse, Valkey and apps on Aiven, in the cloud and region you choose. Includes skills for getting started and the Aiven MCP server for live account and service operations.",
         "developerName": "Aiven",
         "category": "Developer Tools",
@@ -37,6 +37,7 @@
           "Write"
         ],
         "websiteURL": "https://aiven.io",
+        "supportURL": "https://aiven.io/contact",
         "privacyPolicyURL": "https://aiven.io/privacy",
         "termsOfServiceURL": "https://aiven.io/terms",
         "defaultPrompt": [

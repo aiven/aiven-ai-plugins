@@ -9,7 +9,8 @@
   },
   "scripts": {
     "validate": "node scripts/validate.mjs",
-    "build:release": "node scripts/build-release.mjs"
+    "build:release": "node scripts/build-release.mjs",
+    "build:chatgpt-zip": "node scripts/build-chatgpt-zip.mjs"
   },
   "devDependencies": {
     "ajv": "8.17.1",
