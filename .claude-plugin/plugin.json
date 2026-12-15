@@ -8,7 +8,10 @@
     "url": "https://aiven.io"
   },
   "homepage": "https://aiven.io",
+  "documentationUrl": "https://aiven.io/docs/tools/mcp-server",
+  "supportUrl": "https://github.com/aiven/aiven-ai-plugins/issues",
   "privacyPolicyUrl": "https://aiven.io/privacy",
+  "termsOfServiceUrl": "https://aiven.io/terms",
   "repository": "https://github.com/aiven/aiven-ai-plugins",
   "license": "Apache-2.0",
   "keywords": [
