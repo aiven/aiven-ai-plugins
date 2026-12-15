@@ -2,6 +2,25 @@
 
 All notable changes to the Aiven plugin and its skills are recorded here. From 1.0.7 onwards, [release-please](https://github.com/googleapis/release-please) writes this file from the commit messages on `main`.
 
+## [1.2.0](https://github.com/aiven/aiven-ai-plugins/compare/v1.1.0...v1.2.0) (2026-12-15)
+
+
+### Features
+
+* build the ZIP for the OpenAI plugin dashboard ([568b940](https://github.com/aiven/aiven-ai-plugins/commit/568b940dee6195ac1490fc5a150d14cb3f48c7e8))
+* build the ZIP for the OpenAI plugin dashboard ([fa7e592](https://github.com/aiven/aiven-ai-plugins/commit/fa7e5928da973136318367fc6700a29973a16c3f))
+
+
+### Bug Fixes
+
+* bring back the download-and-run and claimable project changes ([4bbfae0](https://github.com/aiven/aiven-ai-plugins/commit/4bbfae0bf645b2fe06e989a5e56d0c4f4238004d))
+* describe what the MCP tools can do and complete the directory listing details ([f613816](https://github.com/aiven/aiven-ai-plugins/commit/f613816f6693df7bfea8eb0c5c1e41f9e7a38d1f))
+* describe what the MCP tools can do and complete the directory listing details ([6394aef](https://github.com/aiven/aiven-ai-plugins/commit/6394aef4b0f7ab27b46ddeb8d664a83424ca6605))
+* keep the change to the tool description and the listing links ([e1fbca4](https://github.com/aiven/aiven-ai-plugins/commit/e1fbca46fa04983854723251228f483a6b1dc71b))
+* keep the ChatGPT subtitle close to the original wording ([36ed621](https://github.com/aiven/aiven-ai-plugins/commit/36ed62161a7f14546b784996fea153295e3e8acc))
+* use "Build with Aiven" as the ChatGPT subtitle ([da654fb](https://github.com/aiven/aiven-ai-plugins/commit/da654fb950e32bc1e3e2ad15fe05735191f68a8a))
+* use "PostgreSQL, Kafka and apps" as the ChatGPT subtitle ([3461148](https://github.com/aiven/aiven-ai-plugins/commit/346114865f464883a0644dd155e652ec8cdce2b9))
+
 ## [1.1.0](https://github.com/aiven/aiven-ai-plugins/compare/v1.0.6...v1.1.0) (2026-12-15)
 
 
