@@ -29,7 +29,7 @@ For other hosts, point the user to the setup steps at https://aiven.io/docs/tool
 
 ## With the `avn` CLI
 
-1. If `avn` isn't installed, ask the user to install it by following the Aiven CLI docs: https://aiven.io/docs/tools/cli.md
+1. If `avn` isn't installed, install it: `pip install aiven-client` (or `brew install aiven-client` on macOS).
 2. Ask the user to run `avn user login <their email>` in their own terminal and enter their password when prompted. To use a token instead, they create one in the Console (https://aiven.io/docs/platform/howto/create_authentication_token.md) and run `avn user login <their email> --token`.
 3. Never ask the user to paste a password or token into the chat, and don't run the login yourself with their secrets.
 
