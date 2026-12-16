@@ -2,6 +2,14 @@
 
 All notable changes to the Aiven plugin and its skills are recorded here. From 1.0.7 onwards, [release-please](https://github.com/googleapis/release-please) writes this file from the commit messages on `main`.
 
+## [1.2.1](https://github.com/aiven/aiven-ai-plugins/compare/v1.2.0...v1.2.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* remove the unused README screenshots ([369478e](https://github.com/aiven/aiven-ai-plugins/commit/369478e52c677ce64a8ac3c157f0b9be43cb1108))
+* remove the unused README screenshots ([faa7f5e](https://github.com/aiven/aiven-ai-plugins/commit/faa7f5e0b2f3d10b89f305492a2600d492a0dcfd))
+
 ## [1.2.0](https://github.com/aiven/aiven-ai-plugins/compare/v1.1.0...v1.2.0) (2026-12-15)
 
 
